@@ -10,14 +10,14 @@
   // Works whether the window, the body or an embedding frame does the scrolling:
   // progress is read from the hero's position every animation frame.
   // If the page cannot scroll on its own (an auto-height embed), the frames play by themselves.
-  const FRAME_COUNT = EMBEDDED_FRAMES ? EMBEDDED_FRAMES.d.length : 218;
+  const FRAME_COUNT = EMBEDDED_FRAMES ? EMBEDDED_FRAMES.d.length : 241;
   const hero = document.getElementById("hero");
   const canvas = hero.querySelector(".hero-canvas");
   const ctx = canvas.getContext("2d");
   const beats = [...hero.querySelectorAll(".beat")];
   const hint = hero.querySelector(".scroll-hint");
   const header = document.querySelector(".site-header");
-  const BG = "#efc1cf";
+  const BG = "#edc3d0";
   let set = null, frames = [], current = 0, target = 0, needsDraw = true, lastP = -1;
   let auto = false, autoStart = 0, heroVisible = true;
 
