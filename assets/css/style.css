@@ -99,17 +99,6 @@ a { color: inherit; }
 .beat-title { font-family: var(--display); font-size: clamp(40px, 4.6vw, 72px); line-height: 1.04; margin-bottom: 18px; text-wrap: balance; }
 .lead { font-size: clamp(16px, 1.3vw, 19px); font-weight: 400; max-width: 32ch; }
 .beat .btn { margin-top: 4px; }
-.scroll-hint {
-  position: absolute; left: 50%; bottom: 64px; transform: translateX(-50%);
-  font-size: 14px; color: var(--cocoa-ink); opacity: .8;
-  transition: opacity .4s;
-}
-.scroll-hint::after {
-  content: ""; display: block; width: 1px; height: 36px; margin: 10px auto 0;
-  background: currentColor; transform-origin: top;
-  animation: hint 1.8s ease-in-out infinite;
-}
-@keyframes hint { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 
 /* Embedded without its own scrolling: the hero becomes a 16:9 block that plays by itself */
 .hero-auto .hero { height: auto; }
@@ -212,11 +201,18 @@ section[id] { scroll-margin-top: 72px; }
 .bouquet button:hover, .bouquet button:focus-visible {
   transform: translateX(-50%) rotate(calc(var(--r) * .85)) translateY(calc(var(--lift) * -1 - 14px));
 }
-.bouquet img {
-  width: var(--w); height: auto; border-radius: 12px;
-  border: 5px solid var(--pink);
-  box-shadow: 0 14px 30px -10px rgba(30, 18, 17, .6);
+/* Each review is a little branded card: a frame in the card colours with the logo on a strip below */
+.bouquet .card {
+  display: block; width: var(--w); padding: 6px 6px 0; border-radius: 14px;
+  background: var(--pink); color: var(--cocoa);
+  box-shadow: 0 14px 30px -10px rgba(30, 18, 17, .6), inset 0 0 0 1px rgba(96, 67, 64, .12);
 }
+.bouquet button:nth-child(odd) .card { background: #dcaab6; }
+.bouquet .card img {
+  display: block; width: 100%; aspect-ratio: 3 / 5; object-fit: cover; object-position: top;
+  border-radius: 9px; background: var(--pink-ink);
+}
+.bouquet .card .logo-mark { width: 100%; height: 30px; -webkit-mask-size: auto 18px; mask-size: auto 18px; opacity: .85; }
 
 /* Fullscreen viewer */
 .viewer { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; }
@@ -280,6 +276,5 @@ section[id] { scroll-margin-top: 72px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .scroll-hint::after { animation: none; }
   .bouquet button, .viewer-backdrop, .viewer-btn, .viewer-count { transition: none; }
 }

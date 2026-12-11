@@ -15,7 +15,6 @@
   const canvas = hero.querySelector(".hero-canvas");
   const ctx = canvas.getContext("2d");
   const beats = [...hero.querySelectorAll(".beat")];
-  const hint = hero.querySelector(".scroll-hint");
   const header = document.querySelector(".site-header");
   const BG = "#edc3d0";
   let set = null, frames = [], current = 0, target = 0, needsDraw = true, lastP = -1;
@@ -80,7 +79,7 @@
       const y = H - dh - H * 0.07;
       ctx.drawImage(img, (W - dw) / 2, y, dw, dh);
       const g = ctx.createLinearGradient(0, y, 0, y + dh * 0.22);
-      g.addColorStop(0, BG); g.addColorStop(1, "rgba(239,193,207,0)");
+      g.addColorStop(0, BG); g.addColorStop(1, "rgba(237,195,208,0)");
       ctx.fillStyle = g; ctx.fillRect(0, y - 1, W, dh * 0.22);
     }
     hero.classList.add("drawn");
@@ -96,7 +95,6 @@
       b.style.transform = reduceMotion ? "" : `translateY(${(1 - o) * (p < from + f ? 18 : -18)}px)`;
       b.classList.toggle("on", o > 0.5);
     }
-    hint.style.opacity = auto || p > 0.03 ? 0 : 0.8;
   }
 
   function checkMode() {
@@ -192,7 +190,7 @@
     b.style.setProperty("--lift", lift * (narrow() ? 0.6 : 1) + "px");
     b.style.setProperty("--w", `calc(clamp(118px, 13vw, 150px) * ${s})`);
     b.style.setProperty("--z", String(10 - Math.round(center)));
-    b.innerHTML = `<img src="${src}" alt="" loading="lazy">`;
+    b.innerHTML = `<span class="card"><img src="${src}" alt="" loading="lazy"><span class="logo-mark" aria-hidden="true"></span></span>`;
     b.addEventListener("click", () => openViewer(i));
     bouquet.append(b);
     return b;

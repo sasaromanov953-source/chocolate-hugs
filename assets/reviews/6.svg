@@ -1,9 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
-<rect width="600" height="800" fill="#f7ece9"/>
-<rect width="600" height="84" fill="#604340"/>
-<circle cx="44" cy="42" r="20" fill="#efd0d6"/>
-<rect x="76" y="32" width="120" height="20" rx="10" fill="#efd0d6" opacity=".7"/>
-<rect x="201" y="140" width="375" height="84" rx="20" fill="#e9c6cf"/><rect x="24" y="242" width="420" height="64" rx="20" fill="#ffffff"/><rect x="24" y="324" width="308" height="84" rx="20" fill="#ffffff"/><rect x="24" y="426" width="328" height="64" rx="20" fill="#ffffff"/><rect x="24" y="508" width="239" height="64" rx="20" fill="#ffffff"/><rect x="24" y="590" width="406" height="64" rx="20" fill="#ffffff"/>
-<rect x="150.0" y="356.0" width="300" height="88" rx="18" fill="#604340" opacity=".92"/>
-<text x="300.0" y="410.0" text-anchor="middle" font-family="sans-serif" font-size="26" fill="#efd0d6">Отзыв 6: место для фото</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 650" width="390" height="650">
+<rect width="390" height="650" fill="#fbf2f0"/>
+<text x="195" y="190" text-anchor="middle" font-family="Georgia, serif" font-size="150" fill="#604340" opacity=".85">“</text>
+<path transform="translate(120 244) scale(1.1)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.1L0 6.1l-7.2 4.1 1.8-8.1-6.2-5.6 8.3-.9z" fill="#b5838c"/><path transform="translate(158 244) scale(1.1)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.1L0 6.1l-7.2 4.1 1.8-8.1-6.2-5.6 8.3-.9z" fill="#b5838c"/><path transform="translate(196 244) scale(1.1)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.1L0 6.1l-7.2 4.1 1.8-8.1-6.2-5.6 8.3-.9z" fill="#b5838c"/><path transform="translate(234 244) scale(1.1)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.1L0 6.1l-7.2 4.1 1.8-8.1-6.2-5.6 8.3-.9z" fill="#b5838c"/><path transform="translate(272 244) scale(1.1)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.1L0 6.1l-7.2 4.1 1.8-8.1-6.2-5.6 8.3-.9z" fill="#b5838c"/><rect x="48" y="300" width="261" height="12" rx="6" fill="#604340" opacity=".18"/><rect x="48" y="334" width="230" height="12" rx="6" fill="#604340" opacity=".18"/><rect x="48" y="368" width="239" height="12" rx="6" fill="#604340" opacity=".18"/><rect x="48" y="402" width="277" height="12" rx="6" fill="#604340" opacity=".18"/>
+<text x="195" y="520" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#604340" opacity=".7">Отзыв 6</text>
+<text x="195" y="552" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#604340" opacity=".5">скоро здесь</text>
 </svg>
