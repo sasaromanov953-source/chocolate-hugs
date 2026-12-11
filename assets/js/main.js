@@ -141,6 +141,83 @@
   updateBeats(0);
   requestAnimationFrame(loop);
 
+  /* ---------- Cart: the order goes to Дарья in Telegram as a ready message ---------- */
+  const TG = "choko_dasha";
+  const cart = (() => {
+    const KEY = "ch-cart";
+    let lines = [];
+    try { lines = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { lines = []; }
+    const fab = document.getElementById("cart-fab");
+    const panel = document.getElementById("cart");
+    const body = panel.querySelector(".cart-lines");
+    const total = panel.querySelector(".cart-total b");
+    const form = panel.querySelector("form");
+    const toast = document.getElementById("toast");
+    const money = (n) => n.toLocaleString("ru-RU") + " ₽";
+    const sum = () => lines.reduce((a, l) => a + l.price * l.qty, 0);
+    const count = () => lines.reduce((a, l) => a + l.qty, 0);
+    let toastTimer;
+    const say = (t) => {
+      toast.textContent = t; toast.classList.add("show");
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    };
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(lines)); } catch (e) {} }
+    function render() {
+      const c = count();
+      fab.hidden = c === 0;
+      fab.querySelector(".cart-count").textContent = c;
+      body.innerHTML = lines.length ? lines.map((l, k) => `
+        <li><span class="cart-name">${l.name}</span>
+          <span class="qty"><button type="button" data-q="-1" data-k="${k}" aria-label="Меньше">−</button><b>${l.qty}</b><button type="button" data-q="1" data-k="${k}" aria-label="Больше">+</button></span>
+          <span class="cart-sum">${money(l.price * l.qty)}</span></li>`).join("")
+        : `<li class="cart-empty">Корзина пуста. Выберите набор в коллекциях.</li>`;
+      total.textContent = money(sum());
+      form.querySelector("[type=submit]").disabled = !lines.length;
+    }
+    body.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-q]"); if (!b) return;
+      const l = lines[+b.dataset.k];
+      l.qty += +b.dataset.q;
+      if (l.qty <= 0) lines.splice(+b.dataset.k, 1);
+      save(); render();
+    });
+    const open = () => { panel.hidden = false; document.body.style.overflow = "hidden"; panel.querySelector(".cart-close").focus(); };
+    const close = () => { panel.hidden = true; document.body.style.overflow = ""; fab.focus(); };
+    fab.addEventListener("click", open);
+    panel.querySelectorAll("[data-cart-close]").forEach((b) => b.addEventListener("click", close));
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) close(); });
+    function message() {
+      const f = new FormData(form);
+      const out = ["Здравствуйте, Дарья! Хочу сделать заказ:", ""];
+      lines.forEach((l, k) => out.push(`${k + 1}. ${l.name} × ${l.qty} = ${money(l.price * l.qty)}`));
+      out.push("", `Итого: ${money(sum())}`);
+      const name = (f.get("name") || "").trim(), date = (f.get("date") || "").trim(),
+        how = f.get("how"), note = (f.get("note") || "").trim();
+      if (name) out.push(`Имя: ${name}`);
+      if (date) out.push(`Дата: ${date}`);
+      out.push(`Получение: ${how}`);
+      if (note) out.push(`Комментарий: ${note}`);
+      return out.join("\n");
+    }
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!lines.length) return;
+      const text = message();
+      try { navigator.clipboard && navigator.clipboard.writeText(text).catch(() => {}); } catch (err) {}
+      window.open(`https://t.me/${TG}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      say("Открываю Telegram. Текст заказа скопирован, если не вставился — вставьте его в чат");
+    });
+    render();
+    return {
+      add(id, name, price) {
+        const l = lines.find((x) => x.id === id);
+        if (l) l.qty++; else lines.push({ id, name, price, qty: 1 });
+        save(); render();
+        say(`Добавлено: ${name}`);
+      },
+    };
+  })();
+
   /* ---------- Collections ---------- */
   // Texts and prices from her VK shop and the «Новый год» highlight (December prices).
   const products = [
@@ -223,9 +300,9 @@
         ${p.sizes.map(([n], k) => `
           <label><input type="radio" name="${group}" value="${k}" ${k === 0 ? "checked" : ""}><span>${n} шт</span></label>`).join("")}
       </fieldset>
-      <div class="buy"><span class="price">${rub(p.sizes[0][1])}</span><a class="btn" href="#order">Заказать</a></div>` : `
-      <ul class="items">${p.items.map(([n, price]) => `<li><span>${n}</span><span>${rub(price)}</span></li>`).join("")}</ul>
-      <div class="buy"><a class="btn" href="#order">Заказать</a></div>`;
+      <div class="buy"><span class="price">${rub(p.sizes[0][1])}</span><button class="btn" type="button" data-add>В корзину</button></div>` : `
+      <ul class="items">${p.items.map(([n, price], k) => `<li><span>${n}</span><span>${rub(price)}</span>
+        <button class="add" type="button" data-item="${k}" aria-label="Добавить в корзину: ${n}">+</button></li>`).join("")}</ul>`;
     const photo = p.img
       ? `<div class="photo"><img src="${asset(`assets/img/${p.img}.webp`)}" alt="${p.name.replace(/[«»]/g, "")}, ${p.kind.toLowerCase()}" loading="lazy"></div>`
       : `<div class="photo photo-soon"><span class="logo-mark" aria-hidden="true"></span><span>Фото скоро</span></div>`;
@@ -237,6 +314,16 @@
     if (p.sizes) el.querySelector(".sizes").addEventListener("change", (e) => {
       el.querySelector(".price").textContent = rub(p.sizes[+e.target.value][1]);
     });
+    const plain = p.name.replace(/[«»]/g, "");
+    if (p.sizes) el.querySelector("[data-add]").addEventListener("click", () => {
+      const k = +el.querySelector(".sizes input:checked").value;
+      const [n, price] = p.sizes[k];
+      cart.add(`${i}-${k}`, `${plain}, ${n} шт`, price);
+    });
+    el.querySelectorAll("[data-item]").forEach((b) => b.addEventListener("click", () => {
+      const [n, price] = p.items[+b.dataset.item];
+      cart.add(`${i}-i${b.dataset.item}`, n, price);
+    }));
     list.append(el);
   });
 

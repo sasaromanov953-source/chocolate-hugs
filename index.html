@@ -103,7 +103,7 @@
     <span class="logo-full logo-footer" role="img" aria-label="Шоколадные объятия"></span>
     <div class="footer-text">
       <h2>Как заказать</h2>
-      <p>Напишите мне в&nbsp;Telegram или Instagram: какой набор, сколько конфет и&nbsp;к&nbsp;какой дате. Я&nbsp;отвечу и&nbsp;подтвержу заказ. Санкт-Петербург, доставка по&nbsp;городу и&nbsp;России.</p>
+      <p>Соберите заказ в&nbsp;корзине и&nbsp;отправьте его мне в&nbsp;Telegram, или просто напишите, какой набор и&nbsp;к&nbsp;какой дате. Я&nbsp;подтвержу заказ и&nbsp;пришлю QR-код для оплаты. Санкт-Петербург, доставка по&nbsp;городу и&nbsp;России.</p>
       <div class="footer-links">
         <a class="btn" href="https://t.me/choko_dasha" rel="noopener">Написать в&nbsp;Telegram</a>
         <a class="link" href="https://instagram.com/dashuly_choco_hug" rel="noopener">Instagram</a>
@@ -111,6 +111,37 @@
       </div>
     </div>
   </footer>
+
+  <button class="cart-fab" id="cart-fab" type="button" hidden aria-label="Открыть корзину">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8zm3 0V6a3 3 0 0 1 6 0v2"/></svg>
+    <span>Корзина</span><span class="cart-count">0</span>
+  </button>
+
+  <div class="cart" id="cart" hidden role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div class="cart-backdrop" data-cart-close></div>
+    <div class="cart-panel">
+      <div class="cart-head">
+        <h2 id="cart-title">Ваш заказ</h2>
+        <button class="cart-close" type="button" aria-label="Закрыть" data-cart-close>&times;</button>
+      </div>
+      <ul class="cart-lines"></ul>
+      <p class="cart-total">Итого <b>0 ₽</b></p>
+      <form>
+        <label>Имя<input name="name" autocomplete="name" placeholder="Как к вам обращаться"></label>
+        <label>К какой дате<input name="date" placeholder="Например, 28 декабря"></label>
+        <fieldset class="how"><legend>Получение</legend>
+          <label><input type="radio" name="how" value="самовывоз" checked><span>Самовывоз</span></label>
+          <label><input type="radio" name="how" value="доставка по Петербургу"><span>По Петербургу</span></label>
+          <label><input type="radio" name="how" value="доставка по России"><span>По России</span></label>
+        </fieldset>
+        <label>Комментарий<textarea name="note" rows="2" placeholder="Адрес, пожелания к вкусам или открытке"></textarea></label>
+        <button class="btn" type="submit">Отправить заказ в Telegram</button>
+        <p class="cart-note">Откроется чат с Дарьей с готовым сообщением, останется нажать «Отправить». Дарья подтвердит заказ и пришлёт QR-код для оплаты.</p>
+      </form>
+    </div>
+  </div>
+
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
   <div class="viewer" id="viewer" hidden>
     <div class="viewer-backdrop" data-close></div>

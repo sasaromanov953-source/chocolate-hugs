@@ -52,6 +52,7 @@ a { color: inherit; }
   background: var(--cocoa); color: var(--pink-ink);
   border-radius: 999px; text-decoration: none;
   font-weight: 500; font-size: 16px;
+  border: 0; font-family: var(--text); cursor: pointer;
   transition: background .2s;
 }
 .btn:hover { background: var(--cocoa-dark); }
@@ -120,6 +121,7 @@ section[id] { scroll-margin-top: 72px; }
   display: grid; gap: clamp(20px, 3vw, 36px);
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   max-width: 1240px; margin: 0 auto;
+  align-items: start; /* opening «Вкусы» in one card must not stretch its row neighbours */
 }
 .product {
   display: flex; flex-direction: column; min-width: 0;
@@ -201,10 +203,10 @@ section[id] { scroll-margin-top: 72px; }
   width: 260px; height: auto; transform: translateX(-50%);
   filter: drop-shadow(0 18px 24px rgba(30, 18, 17, .45));
 }
-.vase-body { fill: var(--pink); }
-.vase-rim { fill: var(--pink-ink); }
+.vase-body { fill: #e3899c; }   /* rose of the hero heart, a touch softer */
+.vase-rim { fill: #f0a5b5; }
 .vase-shine { stroke: rgba(255, 255, 255, .4); }
-.vase-band { stroke: var(--cocoa); opacity: .35; }
+.vase-band { stroke: #fbe3e8; opacity: .55; }
 .bouquet button {
   position: absolute; left: 50%; bottom: calc(var(--mouth) - 70px);
   padding: 0; border: 0; background: none; cursor: zoom-in;
@@ -301,3 +303,72 @@ section[id] { scroll-margin-top: 72px; }
 /* Cards in a row share a height: keep the photo at the bottom edge */
 .product > .buy { margin-bottom: 24px; }
 .product .photo, .product:nth-child(even) .photo { margin-top: auto; }
+
+/* Cart */
+.items li { align-items: center; }
+.items li span:first-child { flex: 1; }
+.add {
+  flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid currentColor;
+  background: none; color: inherit; font: 500 20px/1 var(--text); cursor: pointer;
+}
+.add:hover { background: var(--cocoa); color: var(--pink-ink); border-color: var(--cocoa); }
+.product.dark .add:hover { background: var(--pink); color: var(--cocoa-ink); border-color: var(--pink); }
+.product > .items { margin-bottom: 24px; }
+.cart-fab {
+  position: fixed; right: 16px; bottom: 16px; z-index: 60;
+  display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 18px 0 16px;
+  border: 0; border-radius: 999px; background: var(--cocoa); color: var(--pink-ink);
+  font: 500 15px var(--text); cursor: pointer; box-shadow: 0 10px 30px rgba(60, 35, 33, .35);
+}
+.cart-fab[hidden] { display: none; }
+.cart-fab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.cart-count { min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px; background: #e3899c; color: #fff; display: grid; place-items: center; font-size: 13px; }
+.cart { position: fixed; inset: 0; z-index: 80; }
+.cart[hidden] { display: none; }
+.cart-backdrop { position: absolute; inset: 0; background: rgba(40, 24, 23, .55); }
+.cart-panel {
+  position: absolute; right: 0; top: 0; bottom: 0; width: min(440px, 100%);
+  background: var(--pink); color: var(--cocoa-ink); padding: 24px 22px 28px; overflow-y: auto;
+  box-shadow: -20px 0 50px rgba(40, 24, 23, .3);
+}
+.cart-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.cart-head h2 { font-size: 36px; }
+.cart-close { width: 40px; height: 40px; border: 0; background: none; color: inherit; font-size: 32px; cursor: pointer; }
+.cart-lines { list-style: none; margin: 0; padding: 0; }
+.cart-lines li {
+  display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center;
+  padding: 12px 0; border-bottom: 1px dashed rgba(96, 67, 64, .3); font-size: 15px;
+}
+.cart-name { grid-column: 1 / -1; font-weight: 500; }
+.cart-sum { text-align: right; font-weight: 500; }
+.cart-empty { display: block !important; opacity: .7; }
+.qty { display: inline-flex; align-items: center; gap: 10px; }
+.qty button { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid currentColor; background: none; color: inherit; font-size: 17px; cursor: pointer; }
+.qty b { min-width: 18px; text-align: center; font-weight: 500; }
+.cart-total { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0 20px; font-size: 16px; }
+.cart-total b { font: 400 30px var(--display); }
+.cart form { display: grid; gap: 14px; }
+.cart form > label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
+.cart input:not([type=radio]), .cart textarea {
+  font: 400 16px var(--text); color: inherit; padding: 11px 14px; border-radius: 14px;
+  border: 1.5px solid rgba(96, 67, 64, .35); background: #fbf2f0; resize: vertical;
+}
+.cart input:focus, .cart textarea:focus { outline: 2px solid var(--cocoa); outline-offset: 1px; }
+.how { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; }
+.how legend { font-size: 14px; font-weight: 500; margin-bottom: 6px; padding: 0; }
+.how label { position: relative; }
+.how input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.how span { display: inline-block; padding: 7px 14px; border-radius: 999px; border: 1.5px solid currentColor; font-size: 14px; opacity: .75; }
+.how input:checked + span { opacity: 1; background: var(--cocoa); color: var(--pink-ink); border-color: var(--cocoa); }
+.how input:focus-visible + span { outline: 2px solid currentColor; outline-offset: 2px; }
+.cart .btn { background: var(--cocoa); color: var(--pink-ink); width: 100%; justify-content: center; }
+.cart .btn:hover { background: var(--cocoa-dark); }
+.cart .btn:disabled { opacity: .45; cursor: default; }
+.cart-note { font-size: 13px; line-height: 1.5; opacity: .8; }
+.toast {
+  position: fixed; left: 50%; bottom: 84px; z-index: 90; max-width: calc(100% - 32px);
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  padding: 12px 18px; border-radius: 14px; background: var(--cocoa-night); color: var(--pink-ink);
+  font-size: 14px; text-align: center; transition: opacity .25s, transform .25s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }

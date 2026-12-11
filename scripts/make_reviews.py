@@ -42,7 +42,7 @@ for n, (text, tag) in enumerate(REVIEWS, 1):
 {stars}
 <text font-family="Georgia, 'Times New Roman', serif" font-size="{size}" fill="#583a3b">{tspans}</text>
 <line x1="{PAD}" y1="588" x2="{W - PAD}" y2="588" stroke="#604340" stroke-opacity=".2"/>
-<text x="{PAD}" y="618" font-family="sans-serif" font-size="15" fill="#604340" opacity=".75">{escape(tag or "Отзыв из Instagram")}</text>
+<text x="{PAD}" y="618" font-family="sans-serif" font-size="15" fill="#604340" opacity=".75">Отзыв из Instagram · @dashuly_choco_hug</text>
 </svg>'''
     open(f"assets/reviews/{n}.svg", "w").write(svg)
 print(len(REVIEWS), "cards")
