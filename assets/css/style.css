@@ -187,7 +187,17 @@ section[id] { scroll-margin-top: 72px; }
 .course { margin-top: 48px; padding: 28px; border-radius: 28px; background: var(--pink); color: var(--cocoa-ink); }
 .course p { margin: 10px 0 14px; }
 .course p:last-of-type { margin-bottom: 22px; }
-.about-text .certs { font-size: 14px; opacity: .75; }
+.about-text .certs { margin-top: 18px; }
+.about-text .certs p { font-size: 14px; opacity: .75; }
+.cert-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.cert { padding: 0; border: 0; border-radius: 10px; overflow: hidden; cursor: zoom-in; background: none; box-shadow: 0 6px 18px rgba(20, 10, 10, .25); transition: transform .2s; }
+.cert:hover { transform: translateY(-2px); }
+.cert img { width: 100%; height: auto; aspect-ratio: 10 / 7; object-fit: cover; }
+.cert-row { align-items: start; }
+.cert-view { padding: 0; border: 0; background: none; max-width: min(92vw, 900px); overflow: visible; }
+.cert-view::backdrop { background: rgba(40, 24, 23, .8); }
+.cert-view img { width: 100%; border-radius: 12px; }
+.cert-view .cert-close { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; font-size: 28px; opacity: 1; background: rgba(40, 24, 23, .6); }
 .on-cocoa-dark .course .btn { background: var(--cocoa); color: var(--pink-ink); }
 .on-cocoa-dark .course .btn:hover { background: var(--cocoa-dark); }
 

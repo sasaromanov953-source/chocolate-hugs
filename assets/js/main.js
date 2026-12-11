@@ -327,6 +327,15 @@
     list.append(el);
   });
 
+  /* ---------- Certificates: tap to see bigger ---------- */
+  const certView = document.getElementById("cert-view");
+  document.querySelectorAll(".cert").forEach((b) => b.addEventListener("click", () => {
+    const img = certView.querySelector("img");
+    img.src = b.querySelector("img").src; img.alt = b.getAttribute("aria-label");
+    certView.showModal();
+  }));
+  certView.addEventListener("click", () => certView.close());
+
   /* ---------- Reviews pile + fullscreen viewer ---------- */
   const reviews = [1, 2, 3, 4, 5, 6, 7].map((n) => asset(`assets/reviews/${n}.svg`));
   // Bouquet: [tilt in degrees, extra height in px, width factor]. Fixed so it looks the same on every visit.

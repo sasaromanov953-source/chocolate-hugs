@@ -66,14 +66,21 @@
 
     <section class="about band on-cocoa-dark" id="about">
       <figure class="about-photo">
-        <img src="assets/img/about.webp" alt="Дарья покрывает конфеты шоколадом" width="500" height="575" loading="lazy">
+        <img src="assets/img/about.webp" alt="Дарья Фетисова с конфетой в руке" width="848" height="975" loading="lazy">
       </figure>
       <div class="about-text">
         <h2>Привет! Я&nbsp;Дарья</h2>
         <p>По&nbsp;образованию я&nbsp;врач. В&nbsp;2014 году прилетела в&nbsp;Петербург с&nbsp;другого конца России учиться в&nbsp;Первом медицинском, потом работала участковым терапевтом и&nbsp;поступила в&nbsp;ординатуру. Шоколад начался с&nbsp;увлечения, а&nbsp;через месяц у&nbsp;меня появились постоянные ценители.</p>
         <p>Работаю с&nbsp;бельгийским шоколадом, без&nbsp;консервантов и&nbsp;стабилизаторов. Авторские коллекции собираю по&nbsp;одному правилу: только лучшие вкусы в&nbsp;одной коробке. Постоянно учусь и&nbsp;экспериментирую со&nbsp;вкусами, формами и&nbsp;цветами.</p>
         <p>«Шоколадные объятия» — это про мою дочку: в&nbsp;первый год она почти не&nbsp;слезала с&nbsp;рук.</p>
-        <p class="certs">Обучалась в&nbsp;комьюнити шоколатье Анастасии Дверениной (трюфели и&nbsp;корпусные конфеты) и&nbsp;в&nbsp;KAKAVA.</p>
+        <div class="certs">
+          <p>Обучалась в&nbsp;комьюнити шоколатье Анастасии Дверениной (трюфели и&nbsp;корпусные конфеты) и&nbsp;в&nbsp;KAKAVA.</p>
+          <div class="cert-row">
+            <button type="button" class="cert" aria-label="Сертификат: трюфели, Анастасия Дверенина"><img src="assets/img/cert-1.webp" alt="" width="635" height="449" loading="lazy"></button>
+            <button type="button" class="cert" aria-label="Сертификат: корпусные конфеты, Анастасия Дверенина"><img src="assets/img/cert-2.webp" alt="" width="637" height="435" loading="lazy"></button>
+            <button type="button" class="cert" aria-label="Сертификат KAKAVA: шоколад и конфеты"><img src="assets/img/cert-3.webp" alt="" width="640" height="450" loading="lazy"></button>
+          </div>
+        </div>
         <div class="course">
           <h3>Консультации для&nbsp;шоколатье</h3>
           <p>Онлайн, один на&nbsp;один, 1–1,5 часа. Разберём то, что нужно именно вам: шоколад и&nbsp;техники, оборудование, ингредиенты и&nbsp;поставщиков, себестоимость, упаковку, съёмку и&nbsp;монтаж.</p>
@@ -140,6 +147,11 @@
       </form>
     </div>
   </div>
+
+  <dialog class="cert-view" id="cert-view">
+    <img alt="">
+    <button class="viewer-btn cert-close" type="button" aria-label="Закрыть">&times;</button>
+  </dialog>
 
   <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
