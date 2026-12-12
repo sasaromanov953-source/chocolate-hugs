@@ -381,7 +381,6 @@ section[id] { scroll-margin-top: 72px; }
 }
 .product .photo img { width: 100%; height: 100%; object-fit: contain; transition: transform .4s; }
 .product button.photo:hover img { transform: scale(1.03); }
-.product img[src*="bars"], .product img[src*="dates"] { object-fit: cover; }
 .photo-more {
   position: absolute; left: 12px; bottom: 12px; padding: 7px 14px; border-radius: 999px;
   background: rgba(40, 24, 23, .72); color: #fbeef0; font-size: 14px; font-weight: 500;
