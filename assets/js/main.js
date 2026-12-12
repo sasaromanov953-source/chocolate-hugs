@@ -255,7 +255,7 @@
       sizes: [[4, 1090], [6, 1540], [9, 1990], [16, 3590]],
     },
     {
-      name: "«Новогодние шары»", kind: "Конфеты с ореховыми начинками",
+      name: "«Новогодние шары»", kind: "Конфеты с ореховыми начинками", img: "balls",
       desc: "Для любителей орехов. Пасты натурального состава, без консервантов и стабилизаторов.", keep: "Хранится до 30 дней",
       flavors: [
         ["«Фисташка-малина»", "фисташковая джандуя на белом шоколаде, сублимированная малина, тёмный корпус"],
@@ -266,6 +266,8 @@
     },
     {
       name: "Новогодние подарки", kind: "Фигурки, наборы и магический шар",
+      imgs: [["gift-set", "Новогодний набор, малый"], ["gift-big", "Новогодний набор, большой"], ["gift-goats", "Набор «Козлятки»"],
+        ["gift-figures", "Фигурки Дед Мороз и Снегурочка"], ["gift-sphere", "Магический шар"], ["gift-present", "Презент «Шарик»"]],
       desc: "Шоколадные фигурки расписаны какао-маслом вручную. Шоколад и начинки можно выбрать при предзаказе.",
       items: [
         ["Фигурки Дед Мороз и Снегурочка", 790], ["Набор «Козлятки»", 1690], ["Новогодний набор, малый", 1990],
@@ -303,7 +305,13 @@
       <div class="buy"><span class="price">${rub(p.sizes[0][1])}</span><button class="btn" type="button" data-add>В корзину</button></div>` : `
       <ul class="items">${p.items.map(([n, price], k) => `<li><span>${n}</span><span>${rub(price)}</span>
         <button class="add" type="button" data-item="${k}" aria-label="Добавить в корзину: ${n}">+</button></li>`).join("")}</ul>`;
-    const photo = p.img
+    const photo = p.imgs
+      ? `<div class="photo gallery"><div class="slides">${p.imgs.map(([f, cap]) => `
+          <figure><img src="${asset(`assets/img/${f}.webp`)}" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join("")}</div>
+          <button class="g-btn g-prev" type="button" aria-label="Предыдущее фото">&lsaquo;</button>
+          <button class="g-btn g-next" type="button" aria-label="Следующее фото">&rsaquo;</button>
+          <div class="dots" aria-hidden="true">${p.imgs.map((_, k) => `<span${k ? "" : ' class="on"'}></span>`).join("")}</div></div>`
+      : p.img
       ? `<div class="photo"><img src="${asset(`assets/img/${p.img}.webp`)}" alt="${p.name.replace(/[«»]/g, "")}, ${p.kind.toLowerCase()}" loading="lazy"></div>`
       : `<div class="photo photo-soon"><span class="logo-mark" aria-hidden="true"></span><span>Фото скоро</span></div>`;
     el.innerHTML = `
@@ -314,6 +322,16 @@
     if (p.sizes) el.querySelector(".sizes").addEventListener("change", (e) => {
       el.querySelector(".price").textContent = rub(p.sizes[+e.target.value][1]);
     });
+    const slides = el.querySelector(".slides");
+    if (slides) slides.addEventListener("scroll", () => {
+      const k = Math.round(slides.scrollLeft / slides.clientWidth);
+      el.querySelectorAll(".dots span").forEach((d, j) => d.classList.toggle("on", j === k));
+    }, { passive: true });
+    el.querySelectorAll(".g-btn").forEach((b) => b.addEventListener("click", () => {
+      const k = Math.round(slides.scrollLeft / slides.clientWidth) + (b.classList.contains("g-next") ? 1 : -1);
+      const n = slides.children.length;
+      slides.scrollTo({ left: ((k + n) % n) * slides.clientWidth, behavior: "smooth" });
+    }));
     const plain = p.name.replace(/[«»]/g, "");
     if (p.sizes) el.querySelector("[data-add]").addEventListener("click", () => {
       const k = +el.querySelector(".sizes input:checked").value;
