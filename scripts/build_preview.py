@@ -30,7 +30,7 @@ for p in frames:
     fd.append(uri_img(im, 82))
     fm.append(uri_img(im.crop((800, 0, 1800, 1080)), 80))
 
-assets = {p: uri_file(p) for p in glob.glob('assets/img/*.webp') + glob.glob('assets/reviews/*')}
+assets = {p: uri_file(p) for p in glob.glob('assets/img/*.webp') + glob.glob('assets/img/p/*.webp') + glob.glob('assets/reviews/*')}
 html = re.sub(r'\s*<link rel="preload"[^>]*>', '', html)
 html = html.replace('<link rel="stylesheet" href="assets/css/style.css">', f'<style>{css}</style>')
 html = html.replace('srcset="assets/hero/m/000.webp"', f'srcset="{fm[0]}"')

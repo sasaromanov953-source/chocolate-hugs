@@ -158,6 +158,8 @@
     const count = () => lines.reduce((a, l) => a + l.qty, 0);
     let toastTimer;
     const say = (t) => {
+      const host = document.querySelector("dialog[open]") || document.body; // a modal dialog hides everything outside it
+      if (toast.parentNode !== host) host.append(toast);
       toast.textContent = t; toast.classList.add("show");
       clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
     };
@@ -220,9 +222,11 @@
 
   /* ---------- Collections ---------- */
   // Texts and prices from her VK shop and the «Новый год» highlight (December prices).
+  // Photos live in assets/img/p/<slug>-<n>.webp, 900×1200, shown whole (no cropping).
+  const ph = (slug, n, caps = []) => Array.from({ length: n }, (_, k) => [`assets/img/p/${slug}-${k + 1}.webp`, caps[k]]);
   const products = [
     {
-      name: "«Вечная классика»", kind: "Корпусные конфеты и трюфели", img: "classic",
+      name: "«Вечная классика»", kind: "Корпусные конфеты и трюфели", photos: ph("classic", 1),
       desc: "Для ценителей классических вкусов, без ярких экспериментов.", keep: "Хранится до 21 дня",
       flavors: [
         ["«Классический тёмный»", "трюфель: ганаш на тёмном шоколаде, обсыпка из печенья «Орео» и тёртого тёмного шоколада"],
@@ -233,7 +237,7 @@
       sizes: [[4, 790], [6, 1090], [9, 1690], [16, 2890]],
     },
     {
-      name: "«Сырная симфония»", kind: "Корпусные конфеты с сыром", img: "cheese",
+      name: "«Сырная симфония»", kind: "Корпусные конфеты с сыром", photos: ph("cheese", 3),
       desc: "Подходят и к чашечке кофе, и к бокалу игристого.", keep: "Хранится до 7 дней",
       flavors: [
         ["«Молочный чеддер»", "ганаш на молочном шоколаде с чеддером, молочный корпус, дроблёный грецкий орех"],
@@ -244,7 +248,7 @@
       sizes: [[4, 790], [6, 1190], [9, 1490], [16, 2890]],
     },
     {
-      name: "«Сырное волшебство»", kind: "Сырные трюфели", img: "magic",
+      name: "«Сырное волшебство»", kind: "Сырные трюфели", photos: ph("magic", 6),
       desc: "Сыр и шоколад в неожиданных сочетаниях. Идеально к кофе и игристому.", keep: "Хранится до 7 дней",
       flavors: [
         ["«Манговый пармезан»", "белый шоколад, манговое пюре, пармезан, белый корпус, кусочки манго"],
@@ -255,7 +259,7 @@
       sizes: [[4, 1090], [6, 1540], [9, 1990], [16, 3590]],
     },
     {
-      name: "«Новогодние шары»", kind: "Конфеты с ореховыми начинками", img: "balls",
+      name: "«Новогодние шары»", kind: "Конфеты с ореховыми начинками", photos: ph("balls", 1),
       desc: "Для любителей орехов. Пасты натурального состава, без консервантов и стабилизаторов.", keep: "Хранится до 30 дней",
       flavors: [
         ["«Фисташка-малина»", "фисташковая джандуя на белом шоколаде, сублимированная малина, тёмный корпус"],
@@ -266,8 +270,8 @@
     },
     {
       name: "Новогодние подарки", kind: "Фигурки, наборы и магический шар",
-      imgs: [["gift-set", "Новогодний набор, малый"], ["gift-big", "Новогодний набор, большой"], ["gift-goats", "Набор «Козлятки»"],
-        ["gift-figures", "Фигурки Дед Мороз и Снегурочка"], ["gift-sphere", "Магический шар"], ["gift-present", "Презент «Шарик»"]],
+      photos: ph("gifts", 10, ["Новогодний набор, малый", "Новогодний набор, малый", "Новогодний набор, большой", "Новогодний набор, большой",
+        "Новогодний набор, большой", "Набор «Козлятки»", "Фигурки Дед Мороз и Снегурочка", "Магический шар", "Магический шар", "Маленький презент «Шарик»"]),
       desc: "Шоколадные фигурки расписаны какао-маслом вручную. Шоколад и начинки можно выбрать при предзаказе.",
       items: [
         ["Фигурки Дед Мороз и Снегурочка", 790], ["Набор «Козлятки»", 1690], ["Новогодний набор, малый", 1990],
@@ -284,65 +288,106 @@
       desc: "С сублимированными ягодами, фруктами, орехами или специями.",
       items: [["Плитка 100 г", 550]],
     },
-    { name: "Шоколадные батончики", kind: "Шоколад и начинки на выбор", img: "bars", sizes: [[5, 1250], [7, 1590], [10, 1990]] },
-    { name: "Финики в шоколаде", kind: "С орехами или мягким сыром", img: "dates", sizes: [[4, 1069], [9, 2409], [16, 4449]] },
+    { name: "Шоколадные батончики", kind: "Шоколад и начинки на выбор", photos: [["assets/img/bars.webp"]], sizes: [[5, 1250], [7, 1590], [10, 1990]] },
+    { name: "Финики в шоколаде", kind: "С орехами или мягким сыром", photos: [["assets/img/dates.webp"]], sizes: [[4, 1069], [9, 2409], [16, 4449]] },
   ];
   const rub = (n) => n == null ? "Цену уточню" : n.toLocaleString("ru-RU") + " ₽";
   const list = document.getElementById("products");
-  products.forEach((p, i) => {
-    const el = document.createElement("article");
-    el.className = "product" + (i % 2 ? " dark" : "");
-    const group = `size-${i}`;
+  const plainName = (p) => p.name.replace(/[«»]/g, "");
+
+  // Text, flavours and the buy controls; the same markup goes into the card and the detail window.
+  function info(p, i, where) {
     const flavors = p.flavors ? `
-      <details class="flavors"><summary>Вкусы в наборе: ${p.flavors.length}</summary>
+      <details class="flavors"${where === "pd" ? " open" : ""}><summary>Вкусы в наборе: ${p.flavors.length}</summary>
         <ul>${p.flavors.map(([n, c]) => `<li><b>${n}</b> ${c}</li>`).join("")}</ul>
       </details>` : "";
     const choice = p.sizes ? `
       <fieldset class="sizes"><legend>Размер набора</legend>
         ${p.sizes.map(([n], k) => `
-          <label><input type="radio" name="${group}" value="${k}" ${k === 0 ? "checked" : ""}><span>${n} шт</span></label>`).join("")}
+          <label><input type="radio" name="${where}-size-${i}" value="${k}" ${k === 0 ? "checked" : ""}><span>${n} шт</span></label>`).join("")}
       </fieldset>
       <div class="buy"><span class="price">${rub(p.sizes[0][1])}</span><button class="btn" type="button" data-add>В корзину</button></div>` : `
       <ul class="items">${p.items.map(([n, price], k) => `<li><span>${n}</span><span>${rub(price)}</span>
         <button class="add" type="button" data-item="${k}" aria-label="Добавить в корзину: ${n}">+</button></li>`).join("")}</ul>`;
-    const photo = p.imgs
-      ? `<div class="photo gallery"><div class="slides">${p.imgs.map(([f, cap]) => `
-          <figure><img src="${asset(`assets/img/${f}.webp`)}" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join("")}</div>
-          <button class="g-btn g-prev" type="button" aria-label="Предыдущее фото">&lsaquo;</button>
-          <button class="g-btn g-next" type="button" aria-label="Следующее фото">&rsaquo;</button>
-          <div class="dots" aria-hidden="true">${p.imgs.map((_, k) => `<span${k ? "" : ' class="on"'}></span>`).join("")}</div></div>`
-      : p.img
-      ? `<div class="photo"><img src="${asset(`assets/img/${p.img}.webp`)}" alt="${p.name.replace(/[«»]/g, "")}, ${p.kind.toLowerCase()}" loading="lazy"></div>`
-      : `<div class="photo photo-soon"><span class="logo-mark" aria-hidden="true"></span><span>Фото скоро</span></div>`;
-    el.innerHTML = `
+    return `
       <h3>${p.name}</h3>
       <p class="kind">${p.kind}</p>
       ${p.desc ? `<p class="desc">${p.desc}${p.keep ? ` <span class="keep">${p.keep}.</span>` : ""}</p>` : ""}
-      ${flavors}${choice}${photo}`;
-    if (p.sizes) el.querySelector(".sizes").addEventListener("change", (e) => {
-      el.querySelector(".price").textContent = rub(p.sizes[+e.target.value][1]);
-    });
-    const slides = el.querySelector(".slides");
-    if (slides) slides.addEventListener("scroll", () => {
-      const k = Math.round(slides.scrollLeft / slides.clientWidth);
-      el.querySelectorAll(".dots span").forEach((d, j) => d.classList.toggle("on", j === k));
-    }, { passive: true });
-    el.querySelectorAll(".g-btn").forEach((b) => b.addEventListener("click", () => {
-      const k = Math.round(slides.scrollLeft / slides.clientWidth) + (b.classList.contains("g-next") ? 1 : -1);
-      const n = slides.children.length;
-      slides.scrollTo({ left: ((k + n) % n) * slides.clientWidth, behavior: "smooth" });
-    }));
-    const plain = p.name.replace(/[«»]/g, "");
-    if (p.sizes) el.querySelector("[data-add]").addEventListener("click", () => {
-      const k = +el.querySelector(".sizes input:checked").value;
-      const [n, price] = p.sizes[k];
-      cart.add(`${i}-${k}`, `${plain}, ${n} шт`, price);
-    });
-    el.querySelectorAll("[data-item]").forEach((b) => b.addEventListener("click", () => {
+      ${flavors}${choice}`;
+  }
+  function bind(root, p, i) {
+    if (p.sizes) {
+      root.querySelector(".sizes").addEventListener("change", (e) => {
+        root.querySelector(".price").textContent = rub(p.sizes[+e.target.value][1]);
+      });
+      root.querySelector("[data-add]").addEventListener("click", () => {
+        const k = +root.querySelector(".sizes input:checked").value;
+        const [n, price] = p.sizes[k];
+        cart.add(`${i}-${k}`, `${plainName(p)}, ${n} шт`, price);
+      });
+    }
+    root.querySelectorAll("[data-item]").forEach((b) => b.addEventListener("click", () => {
       const [n, price] = p.items[+b.dataset.item];
       cart.add(`${i}-i${b.dataset.item}`, n, price);
     }));
+  }
+
+  products.forEach((p, i) => {
+    const el = document.createElement("article");
+    el.className = "product" + (i % 2 ? " dark" : "");
+    const n = p.photos ? p.photos.length : 0;
+    const photo = n
+      ? `<button class="photo" type="button" data-open aria-label="Открыть «${plainName(p)}»: фото и состав">
+          <img src="${asset(p.photos[0][0])}" alt="${plainName(p)}, ${p.kind.toLowerCase()}" loading="lazy">
+          <span class="photo-more">${n > 1 ? `Смотреть ${n} фото` : "Подробнее"}</span></button>`
+      : `<div class="photo photo-soon"><span class="logo-mark" aria-hidden="true"></span><span>Фото скоро</span></div>`;
+    el.innerHTML = info(p, i, "card") + photo;
+    bind(el, p, i);
+    const open = el.querySelector("[data-open]");
+    if (open) open.addEventListener("click", () => openProduct(i));
     list.append(el);
+  });
+
+  /* ---------- Product window: all photos, uncropped, plus the full description ---------- */
+  const pd = document.getElementById("pd");
+  const pdSlides = pd.querySelector(".slides");
+  const pdDots = pd.querySelector(".dots");
+  const pdInfo = pd.querySelector(".pd-info");
+  const pdCount = pd.querySelector(".pd-count");
+  let pdN = 0;
+  function pdAt() { return Math.round(pdSlides.scrollLeft / pdSlides.clientWidth); }
+  function pdMark() {
+    const k = pdAt();
+    pdDots.querySelectorAll("span").forEach((d, j) => d.classList.toggle("on", j === k));
+    pdCount.textContent = pdN > 1 ? `${k + 1} / ${pdN}` : "";
+    const cap = pdSlides.children[k] && pdSlides.children[k].dataset.cap;
+    pd.querySelector(".pd-cap").textContent = cap || "";
+  }
+  function openProduct(i) {
+    const p = products[i];
+    pdN = p.photos.length;
+    pd.classList.toggle("dark", !!(i % 2));
+    pdSlides.innerHTML = p.photos.map(([src, cap], k) =>
+      `<figure data-cap="${cap || ""}"><img src="${asset(src)}" alt="${cap || plainName(p)}${pdN > 1 ? `, фото ${k + 1}` : ""}" ${k ? 'loading="lazy"' : ""}></figure>`).join("");
+    pdDots.innerHTML = pdN > 1 ? p.photos.map((_, k) => `<span${k ? "" : ' class="on"'}></span>`).join("") : "";
+    pd.querySelectorAll(".g-btn").forEach((b) => { b.hidden = pdN < 2; });
+    pdInfo.innerHTML = info(p, i, "pd");
+    bind(pdInfo, p, i);
+    pd.showModal();
+    document.body.style.overflow = "hidden";
+    pdSlides.scrollLeft = 0; pdInfo.scrollTop = 0; pd.querySelector(".pd-box").scrollTop = 0;
+    pdMark();
+  }
+  pdSlides.addEventListener("scroll", pdMark, { passive: true });
+  pd.querySelectorAll(".g-btn").forEach((b) => b.addEventListener("click", () => {
+    const k = (pdAt() + (b.classList.contains("g-next") ? 1 : -1) + pdN) % pdN;
+    pdSlides.scrollTo({ left: k * pdSlides.clientWidth, behavior: "smooth" });
+  }));
+  pd.querySelector(".pd-close").addEventListener("click", () => pd.close());
+  pd.addEventListener("click", (e) => { if (e.target === pd) pd.close(); });
+  pd.addEventListener("close", () => { document.body.style.overflow = ""; });
+  pd.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") pd.querySelector(e.key === "ArrowRight" ? ".g-next" : ".g-prev").click();
   });
 
   /* ---------- Certificates: tap to see bigger ---------- */
