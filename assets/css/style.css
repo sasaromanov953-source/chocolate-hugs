@@ -447,3 +447,4 @@ section[id] { scroll-margin-top: 72px; }
   .product .photo { order: -1; margin: 0 0 18px; }
   .product .photo-more { font-size: 13px; padding: 6px 12px; }
 }
+.cart-total small { display: block; font: 400 13px var(--text); text-align: right; }

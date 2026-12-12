@@ -154,7 +154,10 @@
     const form = panel.querySelector("form");
     const toast = document.getElementById("toast");
     const money = (n) => n.toLocaleString("ru-RU") + " ₽";
-    const sum = () => lines.reduce((a, l) => a + l.price * l.qty, 0);
+    const sum = () => lines.reduce((a, l) => a + (l.price || 0) * l.qty, 0);
+    const unpriced = () => lines.some((l) => l.price == null);
+    const lineSum = (l) => l.price == null ? "цену уточнит Дарья" : money(l.price * l.qty);
+    const totalText = () => money(sum()) + (unpriced() ? " + позиции с ценой по запросу" : "");
     const count = () => lines.reduce((a, l) => a + l.qty, 0);
     let toastTimer;
     const say = (t) => {
@@ -171,9 +174,9 @@
       body.innerHTML = lines.length ? lines.map((l, k) => `
         <li><span class="cart-name">${l.name}</span>
           <span class="qty"><button type="button" data-q="-1" data-k="${k}" aria-label="Меньше">−</button><b>${l.qty}</b><button type="button" data-q="1" data-k="${k}" aria-label="Больше">+</button></span>
-          <span class="cart-sum">${money(l.price * l.qty)}</span></li>`).join("")
+          <span class="cart-sum">${lineSum(l)}</span></li>`).join("")
         : `<li class="cart-empty">Корзина пуста. Выберите набор в коллекциях.</li>`;
-      total.textContent = money(sum());
+      total.innerHTML = money(sum()) + (unpriced() ? "<small>+ позиции, цену которых уточнит Дарья</small>" : "");
       form.querySelector("[type=submit]").disabled = !lines.length;
     }
     body.addEventListener("click", (e) => {
@@ -191,8 +194,8 @@
     function message() {
       const f = new FormData(form);
       const out = ["Здравствуйте, Дарья! Хочу сделать заказ:", ""];
-      lines.forEach((l, k) => out.push(`${k + 1}. ${l.name} × ${l.qty} = ${money(l.price * l.qty)}`));
-      out.push("", `Итого: ${money(sum())}`);
+      lines.forEach((l, k) => out.push(`${k + 1}. ${l.name} × ${l.qty} = ${lineSum(l)}`));
+      out.push("", `Итого: ${totalText()}`);
       const name = (f.get("name") || "").trim(), date = (f.get("date") || "").trim(),
         how = f.get("how"), note = (f.get("note") || "").trim();
       if (name) out.push(`Имя: ${name}`);
@@ -264,9 +267,9 @@
       items: [["Пиньята-сердце", 1500]],
     },
     {
-      name: "Шоколадные плитки", kind: "100 г, бельгийский шоколад на выбор",
-      desc: "С сублимированными ягодами, фруктами, орехами или специями.",
-      items: [["Плитка 100 г", 550]],
+      name: "Пончики в шоколаде", kind: "С курагой и черносливом", photos: ph("donuts"),
+      desc: "Цена за один пончик, количество выберите в корзине.",
+      items: [["Пончик в шоколаде", 350]],
     },
     { name: "Шоколадные батончики", kind: "Шоколад и начинки на выбор", photos: ph("bars"), sizes: [[5, 1250], [7, 1590], [10, 1990]] },
     { name: "Финики в шоколаде", kind: "С орехами или мягким сыром", photos: ph("dates"), sizes: [[4, 1069], [9, 2409], [16, 4449]] },
