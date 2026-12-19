@@ -190,7 +190,7 @@
     const close = () => { panel.hidden = true; document.body.style.overflow = ""; fab.focus(); };
     fab.addEventListener("click", open);
     panel.querySelectorAll("[data-cart-close]").forEach((b) => b.addEventListener("click", close));
-    addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) close(); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden && !document.querySelector("dialog[open]")) close(); });
     function message() {
       const f = new FormData(form);
       const out = ["Здравствуйте, Дарья! Хочу сделать заказ:", ""];
@@ -222,6 +222,18 @@
       },
     };
   })();
+
+  /* ---------- Legal documents ---------- */
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-doc]");
+    if (a) {
+      const d = document.getElementById(a.dataset.doc);
+      if (d && d.showModal) { e.preventDefault(); if (!d.open) d.showModal(); d.scrollTop = 0; }
+      return;
+    }
+    const d = e.target.closest(".doc");
+    if (d && (e.target === d || e.target.closest(".doc-close"))) d.close();
+  });
 
   /* ---------- Collections ---------- */
   // Texts and prices from her VK shop and the «Новый год» highlight (December prices).
@@ -272,7 +284,7 @@
       items: [["Пончик в шоколаде", 350]],
     },
     {
-      name: "Шоколадные плитки", kind: "100 г, бельгийский шоколад на выбор",
+      name: "Шоколадные плитки", kind: "100 г, бельгийский шоколад на выбор", photos: ph("plitki"),
       desc: "С сублимированными ягодами, фруктами, орехами или специями.",
       items: [["Плитка 100 г", 550]],
     },
