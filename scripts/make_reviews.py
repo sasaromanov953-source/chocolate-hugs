@@ -40,7 +40,7 @@ for n, (text, tag) in enumerate(REVIEWS, 1):
 <rect width="{W}" height="{H}" fill="#fbf2f0"/>
 <text x="{PAD - 4}" y="118" font-family="Georgia, 'Times New Roman', serif" font-size="120" fill="#604340">“</text>
 {stars}
-<text font-family="Georgia, 'Times New Roman', serif" font-size="{size}" font-weight="700" fill="#3a2324">{tspans}</text>
+<text font-family="Georgia, 'Times New Roman', serif" font-size="{size}" font-weight="700" fill="#2b1819">{tspans}</text>
 <line x1="{PAD}" y1="588" x2="{W - PAD}" y2="588" stroke="#604340" stroke-opacity=".2"/>
 <text x="{PAD}" y="618" font-family="sans-serif" font-size="15" font-weight="700" fill="#4c3533">Отзыв из Instagram · @dashuly_choco_hug</text>
 </svg>'''

@@ -11,7 +11,7 @@
   --display: "Forum", Georgia, serif;
   --text: "Montserrat", system-ui, sans-serif;
   --gutter: max(16px, 4vw);
-  color-scheme: light;
+  color-scheme: only light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
