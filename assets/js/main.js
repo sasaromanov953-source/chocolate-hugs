@@ -142,7 +142,7 @@
   requestAnimationFrame(loop);
 
   /* ---------- Cart: the order goes to Дарья in Telegram as a ready message ---------- */
-  const TG = "choko_dasha";
+  const TG = "dashuly_fet"; // her personal chat; @choko_dasha is the group
   const cart = (() => {
     const KEY = "ch-cart";
     let lines = [];
