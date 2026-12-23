@@ -4,7 +4,7 @@
   --pink: #e9cad0;        /* pink card background */
   --pink-ink: #fbe6e8;    /* text on brown */
   --cocoa: #604340;       /* brown card background, logo brown */
-  --cocoa-ink: #45292a;   /* text on pink */
+  --cocoa-ink: #3a2223;   /* text on pink */
   --cocoa-dark: #4c3533;  /* hover and pressed states on brown */
   --video: #edc3d0;       /* background of the hero video */
   --cocoa-night: #503836; /* second brown band */
@@ -84,13 +84,12 @@ a { color: inherit; }
   padding: 64px var(--gutter) 0;
   pointer-events: none;
 }
-/* Copy over the video: solid deep brown with a soft pink halo so it reads on any frame */
+/* Copy over the video: solid deep brown, no glow */
 .beat {
   grid-area: 1 / 1;
   max-width: min(520px, 36vw);
   opacity: 0;
-  color: #3e2627;
-  text-shadow: 0 0 18px rgba(246, 214, 222, .9), 0 0 4px rgba(246, 214, 222, .7);
+  color: #2b1819;
   will-change: opacity, transform;
 }
 .beat:first-child { opacity: 1; }
@@ -98,7 +97,7 @@ a { color: inherit; }
 .beat .logo-full { width: min(400px, 32vw); color: var(--cocoa); margin-left: -14px; }
 .beat-title { font-family: var(--display); font-size: clamp(40px, 4.6vw, 72px); line-height: 1.04; margin-bottom: 18px; text-wrap: balance; }
 .lead { font-size: clamp(16px, 1.3vw, 19px); font-weight: 500; max-width: 32ch; }
-.beat .btn { margin-top: 4px; text-shadow: none; }
+.beat .btn { margin-top: 4px; }
 
 /* Embedded without its own scrolling: the hero becomes a 16:9 block that plays by itself */
 .hero-auto .hero { height: auto; }
@@ -301,6 +300,7 @@ section[id] { scroll-margin-top: 72px; }
 }
 @media (max-width: 760px) {
   body { font-weight: 500; }
+  .lead { font-weight: 600; }
   body { font-size: 16px; }
   .site-header { gap: 16px; }
   .nav { display: none; }
