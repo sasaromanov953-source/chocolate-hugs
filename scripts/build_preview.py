@@ -32,14 +32,14 @@ for p in frames:
 
 assets = {p: uri_file(p) for p in glob.glob('assets/img/*.webp') + glob.glob('assets/img/p/*.webp') + glob.glob('assets/reviews/*')}
 html = re.sub(r'\s*<link rel="preload"[^>]*>', '', html)
-html = html.replace('<link rel="stylesheet" href="assets/css/style.css">', f'<style>{css}</style>')
+html = re.sub(r'<link rel="stylesheet" href="assets/css/style\.css[^"]*">', lambda m: f'<style>{css}</style>', html)
 html = html.replace('srcset="assets/hero/m/000.webp"', f'srcset="{fm[0]}"')
 html = html.replace('src="assets/hero/d/000.webp"', f'src="{fd[0]}"')
 for p, u in assets.items():
     html = html.replace(f'"{p}"', f'"{u}"')
 boot = ('<script>window.EMBEDDED_ASSETS=' + json.dumps(assets) + ';window.EMBEDDED_FRAMES='
         + json.dumps({'d': fd, 'm': fm}) + ';</script>\n<script>' + js + '</script>')
-html = html.replace('<script src="assets/js/main.js"></script>', boot)
+html = re.sub(r'<script src="assets/js/main\.js[^"]*"></script>', lambda m: boot, html)
 
 # the artifact host supplies the document skeleton
 head = re.search(r'<head>(.*?)</head>', html, re.S).group(1)

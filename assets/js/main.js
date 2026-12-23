@@ -90,7 +90,7 @@
     for (const b of beats) {
       const from = +b.dataset.from, to = +b.dataset.to;
       const fin = from === 0 ? 1 : clamp((p - from) / f);
-      const o = Math.min(fin, clamp((to - p) / f));
+      const o = Math.min(fin, to >= 1 ? 1 : clamp((to - p) / f)); // the last beat stays once the video has ended
       b.style.opacity = o;
       b.style.transform = reduceMotion ? "" : `translateY(${(1 - o) * (p < from + f ? 18 : -18)}px)`;
       b.classList.toggle("on", o > 0.5);
@@ -168,6 +168,7 @@
     };
     function save() { try { localStorage.setItem(KEY, JSON.stringify(lines)); } catch (e) {} }
     function render() {
+      document.dispatchEvent(new CustomEvent("cart:change"));
       const c = count();
       fab.hidden = c === 0;
       fab.querySelector(".cart-count").textContent = c;
@@ -214,11 +215,13 @@
     });
     render();
     return {
-      add(id, name, price) {
-        const l = lines.find((x) => x.id === id);
-        if (l) l.qty++; else lines.push({ id, name, price, qty: 1 });
+      qty: (id) => { const l = lines.find((x) => x.id === id); return l ? l.qty : 0; },
+      // +1 / -1 from the card buttons; the line disappears at zero
+      change(id, name, price, d) {
+        const k = lines.findIndex((x) => x.id === id);
+        if (k < 0) { if (d > 0) { lines.push({ id, name, price, qty: d }); say(`Добавлено в корзину: ${name}`); } }
+        else { lines[k].qty += d; if (lines[k].qty <= 0) lines.splice(k, 1); }
         save(); render();
-        say(`Добавлено: ${name}`);
       },
     };
   })();
@@ -280,7 +283,7 @@
     },
     {
       name: "Пончики в шоколаде", kind: "С курагой и черносливом", photos: ph("donuts"),
-      desc: "Цена за один пончик, количество выберите в корзине.",
+      desc: "Цена за один пончик, количество выберите кнопками + и −.",
       items: [["Пончик в шоколаде", 350]],
     },
     {
@@ -295,6 +298,25 @@
   const list = document.getElementById("products");
   const plainName = (p) => p.name.replace(/[«»]/g, "");
 
+  // «В корзину» turns into − N + once the item is in the cart; every copy (card and window) follows the cart.
+  const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const ctl = (id, name, price) => `<div class="qty-ctl" data-id="${id}" data-name="${esc(name)}" data-price="${price == null ? "" : price}"></div>`;
+  function paint(c) {
+    const q = cart.qty(c.dataset.id), name = c.dataset.name;
+    const had = c.contains(document.activeElement) ? document.activeElement.dataset.d : null;
+    c.classList.toggle("in", q > 0);
+    c.innerHTML = q
+      ? `<button type="button" data-d="-1" aria-label="Убрать одну: ${esc(name)}">−</button><b aria-live="polite" aria-label="В корзине: ${q}">${q}</b><button type="button" data-d="1" aria-label="Добавить ещё: ${esc(name)}">+</button>`
+      : `<button class="btn" type="button" data-d="1">В корзину</button>`;
+    if (had) (c.querySelector(`[data-d="${had}"]`) || c.querySelector("button")).focus();
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".qty-ctl [data-d]"); if (!b) return;
+    const c = b.closest(".qty-ctl"), d = c.dataset;
+    cart.change(d.id, d.name, d.price === "" ? null : +d.price, +b.dataset.d);
+  });
+  document.addEventListener("cart:change", () => document.querySelectorAll(".qty-ctl").forEach(paint));
+
   // Text, flavours and the buy controls; the same markup goes into the card and the detail window.
   function info(p, i, where) {
     const flavors = p.flavors ? `
@@ -306,9 +328,9 @@
         ${p.sizes.map(([n], k) => `
           <label><input type="radio" name="${where}-size-${i}" value="${k}" ${k === 0 ? "checked" : ""}><span>${n} шт</span></label>`).join("")}
       </fieldset>
-      <div class="buy"><span class="price">${rub(p.sizes[0][1])}</span><button class="btn" type="button" data-add>В корзину</button></div>` : `
-      <ul class="items">${p.items.map(([n, price], k) => `<li><span>${n}</span><span>${rub(price)}</span>
-        <button class="add" type="button" data-item="${k}" aria-label="Добавить в корзину: ${n}">+</button></li>`).join("")}</ul>`;
+      <div class="buy"><span class="price">${rub(p.sizes[0][1])}</span>${ctl(`${i}-0`, `${plainName(p)}, ${p.sizes[0][0]} шт`, p.sizes[0][1])}</div>` : p.items.length === 1 ? `
+      <div class="buy"><span class="price">${rub(p.items[0][1])}</span>${ctl(`${i}-i0`, p.items[0][0], p.items[0][1])}</div>` : `
+      <ul class="items">${p.items.map(([n, price], k) => `<li><span>${n}</span><span>${rub(price)}</span>${ctl(`${i}-i${k}`, n, price)}</li>`).join("")}</ul>`;
     return `
       <h3>${p.name}</h3>
       <p class="kind">${p.kind}</p>
@@ -318,18 +340,14 @@
   function bind(root, p, i) {
     if (p.sizes) {
       root.querySelector(".sizes").addEventListener("change", (e) => {
-        root.querySelector(".price").textContent = rub(p.sizes[+e.target.value][1]);
-      });
-      root.querySelector("[data-add]").addEventListener("click", () => {
-        const k = +root.querySelector(".sizes input:checked").value;
-        const [n, price] = p.sizes[k];
-        cart.add(`${i}-${k}`, `${plainName(p)}, ${n} шт`, price);
+        const k = +e.target.value, [n, price] = p.sizes[k];
+        root.querySelector(".price").textContent = rub(price);
+        const c = root.querySelector(".qty-ctl");
+        Object.assign(c.dataset, { id: `${i}-${k}`, name: `${plainName(p)}, ${n} шт`, price: price == null ? "" : price });
+        paint(c);
       });
     }
-    root.querySelectorAll("[data-item]").forEach((b) => b.addEventListener("click", () => {
-      const [n, price] = p.items[+b.dataset.item];
-      cart.add(`${i}-i${b.dataset.item}`, n, price);
-    }));
+    root.querySelectorAll(".qty-ctl").forEach(paint);
   }
 
   products.forEach((p, i) => {
@@ -343,8 +361,13 @@
       : `<div class="photo photo-soon"><span class="logo-mark" aria-hidden="true"></span><span>Фото скоро</span></div>`;
     el.innerHTML = info(p, i, "card") + photo;
     bind(el, p, i);
-    const open = el.querySelector("[data-open]");
-    if (open) open.addEventListener("click", () => openProduct(i));
+    if (n) {
+      el.classList.add("openable");
+      // the whole card opens the window, except its own controls (sizes, flavours, cart buttons)
+      el.addEventListener("click", (e) => {
+        if (e.target.closest("[data-open]") || !e.target.closest("button, a, input, label, details, fieldset, .qty-ctl")) openProduct(i);
+      });
+    }
     list.append(el);
   });
 
