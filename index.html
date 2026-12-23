@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/hero/d/000.webp" media="(min-aspect-ratio: 1/1)">
   <link rel="preload" as="image" href="assets/hero/m/000.webp" media="(max-aspect-ratio: 1/1)">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261223d">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261223e">
 </head>
 <body>
   <a class="skip" href="#collections">Перейти к коллекциям</a>
@@ -84,7 +84,7 @@
             <button type="button" class="cert" aria-label="Сертификат KAKAVA: шоколад и конфеты"><img src="assets/img/cert-3.webp" alt="" width="640" height="450" loading="lazy"></button>
           </div>
         </div>
-        <div class="course">
+        <div class="course" hidden><!-- консультации: вернуть после праздников, убрать hidden -->
           <h3>Консультации для&nbsp;шоколатье</h3>
           <p>Онлайн, один на&nbsp;один, 1–1,5 часа. Разберём то, что нужно именно вам: шоколад и&nbsp;техники, оборудование, ингредиенты и&nbsp;поставщиков, себестоимость, упаковку, съёмку и&nbsp;монтаж.</p>
           <p>После созвона остаются запись и&nbsp;конспект с&nbsp;планом: с&nbsp;чего начать или&nbsp;что улучшить.</p>
@@ -113,9 +113,9 @@
     <span class="logo-full logo-footer" role="img" aria-label="Шоколадные объятия"></span>
     <div class="footer-text">
       <h2>Как заказать</h2>
-      <p>Соберите заказ в&nbsp;корзине и&nbsp;отправьте его мне в&nbsp;Telegram, или просто напишите, какой набор и&nbsp;к&nbsp;какой дате. Я&nbsp;подтвержу заказ и&nbsp;пришлю QR-код для оплаты. Санкт-Петербург, доставка по&nbsp;городу и&nbsp;России.</p>
+      <p>Соберите заказ в&nbsp;корзине и&nbsp;отправьте его мне в&nbsp;личные сообщения Telegram, или просто напишите, какой набор и&nbsp;к&nbsp;какой дате. Я&nbsp;подтвержу заказ и&nbsp;пришлю QR-код для оплаты. Самовывоз: Коломяжский проспект, 11. Доставка поДоставка по&nbsp;Петербургу и&nbsp;по&nbsp;России через СДЭК.</p>nbsp;Петербургу, поДоставка по&nbsp;Петербургу и&nbsp;по&nbsp;России через СДЭК.</p>nbsp;РоссииДоставка по&nbsp;Петербургу и&nbsp;по&nbsp;России через СДЭК.</p>nbsp;— СДЭК.</p>
       <div class="footer-links">
-        <a class="btn" href="https://t.me/dashuly_fet" rel="noopener">Написать в&nbsp;Telegram</a>
+        <a class="btn" href="https://t.me/dashuly_fet" rel="noopener">Написать Дарье в&nbsp;Telegram</a>
         <a class="link" href="https://t.me/choko_dasha" rel="noopener">Telegram-группа</a>
         <a class="link" href="https://instagram.com/dashuly_choco_hug" rel="noopener">Instagram</a>
         <a class="link" href="https://vk.ru/chocko_hug" rel="noopener">ВКонтакте</a>
@@ -147,8 +147,9 @@
         <fieldset class="how"><legend>Получение</legend>
           <label><input type="radio" name="how" value="самовывоз" checked><span>Самовывоз</span></label>
           <label><input type="radio" name="how" value="доставка по Петербургу"><span>По Петербургу</span></label>
-          <label><input type="radio" name="how" value="доставка по России"><span>По России</span></label>
+          <label><input type="radio" name="how" value="доставка по России (СДЭК)"><span>По России (СДЭК)</span></label>
         </fieldset>
+        <p class="how-note">Самовывоз: Санкт-Петербург, Коломяжский пр., 11.</p>
         <label>Комментарий<textarea name="note" rows="2" placeholder="Адрес, пожелания к вкусам или открытке"></textarea></label>
         <label class="consent"><input type="checkbox" name="consent" required><span>Я&nbsp;согласен(на) на&nbsp;обработку персональных данных по&nbsp;<a href="#doc-privacy" data-doc="doc-privacy">политике конфиденциальности</a> и&nbsp;с&nbsp;<a href="#doc-terms" data-doc="doc-terms">условиями заказа</a></span></label>
         <button class="btn" type="submit">Отправить заказ в Telegram</button>
@@ -187,7 +188,10 @@
       <h3>Оплата</h3>
       <p>После подтверждения заказа Дарья пришлёт QR-код или ссылку для оплаты через Систему быстрых платежей. Оплата 100&nbsp;% до&nbsp;начала изготовления, если не&nbsp;договорились иначе. После оплаты вы&nbsp;получите электронный чек из&nbsp;приложения «Мой налог».</p>
       <h3>Получение и&nbsp;доставка</h3>
-      <p>Самовывоз в&nbsp;Санкт-Петербурге, доставка курьером по&nbsp;городу или транспортной компанией по&nbsp;России. Стоимость и&nbsp;срок доставки рассчитываются отдельно по&nbsp;тарифам службы доставки и&nbsp;оплачиваются покупателем. При получении проверьте целостность упаковки.</p>
+      <p><b>Самовывоз:</b> Санкт-Петербург, Коломяжский проспект, 11, время согласовывается при подтверждении заказа.</p>
+      <p><b>По Петербургу:</b> курьерская доставка, стоимость по&nbsp;тарифу службы доставки.</p>
+      <p><b>По России:</b> СДЭК, стоимость и&nbsp;срок по&nbsp;тарифу СДЭК. Для&nbsp;отправки понадобятся ФИО и&nbsp;телефон получателя и&nbsp;адрес пункта выдачи.</p>
+      <p>Доставка оплачивается покупателем. При получении проверьте целостность упаковки.</p>
       <h3>Отмена и&nbsp;возврат</h3>
       <p>Отменить заказ и&nbsp;вернуть оплату полностью можно до&nbsp;начала изготовления. Если изготовление уже началось, возврат возможен за&nbsp;вычетом стоимости израсходованных продуктов.</p>
       <p>Кондитерские изделия надлежащего качества обмену и&nbsp;возврату не&nbsp;подлежат (Перечень, утверждённый Постановлением Правительства РФ от&nbsp;31.12.2020 №&nbsp;2463). Если с&nbsp;заказом что-то не&nbsp;так&nbsp;— напишите в&nbsp;день получения и&nbsp;пришлите фото: Дарья заменит изделие или вернёт деньги. При возврате денег чек аннулируется.</p>
@@ -228,6 +232,6 @@
     <button class="viewer-btn viewer-next" type="button" aria-label="Следующий отзыв">&rsaquo;</button>
   </div>
 
-  <script src="assets/js/main.js?v=20261223d"></script>
+  <script src="assets/js/main.js?v=20261223e"></script>
 </body>
 </html>
