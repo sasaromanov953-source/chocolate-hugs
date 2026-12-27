@@ -188,7 +188,7 @@
       save(); render();
     });
     const open = () => { panel.hidden = false; document.body.style.overflow = "hidden"; panel.querySelector(".cart-close").focus(); };
-    const close = () => { panel.hidden = true; document.body.style.overflow = ""; fab.focus(); };
+    const close = () => { panel.hidden = true; document.body.style.overflow = ""; sent.hidden = true; form.hidden = false; fab.focus(); };
     fab.addEventListener("click", open);
     panel.querySelectorAll("[data-cart-close]").forEach((b) => b.addEventListener("click", close));
     addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden && !document.querySelector("dialog[open]")) close(); });
@@ -205,14 +205,38 @@
       if (note) out.push(`Комментарий: ${note}`);
       return out.join("\n");
     }
+    // Telegram does not always put ?text= into the message field (it depends on the app and browser),
+    // so the order is copied first and the cart shows how to paste it.
+    const sent = panel.querySelector(".cart-sent");
+    function copy(text) {
+      const fallback = () => {
+        const t = document.createElement("textarea");
+        t.value = text; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+        document.body.append(t); t.select(); t.setSelectionRange(0, text.length);
+        let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+        t.remove(); return ok;
+      };
+      try {
+        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(() => true, fallback);
+      } catch (e) {}
+      return Promise.resolve(fallback());
+    }
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!lines.length) return;
       const text = message();
-      try { navigator.clipboard && navigator.clipboard.writeText(text).catch(() => {}); } catch (err) {}
-      window.open(`https://t.me/${TG}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-      say("Открываю Telegram. Текст заказа скопирован, если не вставился — вставьте его в чат");
+      const url = `https://t.me/${TG}?text=${encodeURIComponent(text)}`;
+      copy(text);
+      sent.querySelector("[data-tg]").href = url;
+      sent.querySelector(".cart-text").textContent = text;
+      form.hidden = true; sent.hidden = false;
+      panel.querySelector(".cart-panel").scrollTop = 0;
+      window.open(url, "_blank", "noopener");
     });
+    sent.querySelector("[data-copy]").addEventListener("click", () => {
+      copy(sent.querySelector(".cart-text").textContent).then((ok) => say(ok ? "Текст заказа скопирован" : "Выделите текст ниже и скопируйте его"));
+    });
+    sent.querySelector("[data-back]").addEventListener("click", () => { sent.hidden = true; form.hidden = false; });
     render();
     return {
       qty: (id) => { const l = lines.find((x) => x.id === id); return l ? l.qty : 0; },
@@ -255,7 +279,7 @@
       sizes: [[4, 790], [6, 1090], [9, 1690], [16, 2890]],
     },
     {
-      name: "«Сырная симфония»", kind: "Корпусные конфеты с сыром", photos: ph("cheese"),
+      name: "«Сырная симфония»", kind: "Корпусные конфеты и трюфели", photos: ph("cheese"),
       desc: "Подходят и к чашечке кофе, и к бокалу игристого.", keep: "Хранится до 7 дней",
       flavors: [
         ["«Молочный чеддер»", "ганаш на молочном шоколаде с чеддером, молочный корпус, дроблёный грецкий орех"],
@@ -278,7 +302,7 @@
     },
     {
       name: "Шоколадная пиньята", kind: "Сердце из бельгийского шоколада",
-      desc: "Внутри трюфели и хрустящие шарики. По договорённости положу записку или маленький подарок.", photos: [4, 5, 1, 2, 3].map((n) => [`assets/img/p/pinata-${n}.webp`]), // broken heart first
+      desc: "Внутри трюфели и хрустящие шарики. По предварительной договорённости могу положить записку или подарочек внутрь сердечка.", photos: [4, 5, 1, 2, 3].map((n) => [`assets/img/p/pinata-${n}.webp`]), // broken heart first
       items: [["Пиньята-сердце", 1500]],
     },
     {
