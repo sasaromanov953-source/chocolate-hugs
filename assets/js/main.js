@@ -566,9 +566,10 @@
     lastFocus && lastFocus.focus();
   }
 
-  let swiped = false;
+  // A swipe must not also count as a tap on the backdrop (which closes the viewer).
+  let swipedAt = 0;
   viewer.querySelectorAll("[data-close]").forEach((el) => el.addEventListener("click", () => {
-    if (swiped) { swiped = false; return; }
+    if (performance.now() - swipedAt < 400) return;
     closeViewer();
   }));
   viewer.querySelector(".viewer-prev").addEventListener("click", () => step(-1));
@@ -579,11 +580,16 @@
     if (e.key === "ArrowRight") step(1);
     if (e.key === "ArrowLeft") step(-1);
   });
-  let sx = null;
-  viewer.addEventListener("pointerdown", (e) => { sx = e.clientX; });
-  viewer.addEventListener("pointerup", (e) => {
+  // Swipe left/right. The viewer has touch-action: none, so phones hand the gesture to the page
+  // instead of cancelling it as a scroll.
+  let sx = null, sy = null;
+  viewer.addEventListener("pointerdown", (e) => { if (e.target.closest(".viewer-btn")) return; sx = e.clientX; sy = e.clientY; });
+  const endSwipe = (e) => {
     if (sx == null) return;
-    const dx = e.clientX - sx; sx = null;
-    if (Math.abs(dx) > 50) { swiped = true; setTimeout(() => { swiped = false; }, 0); step(dx < 0 ? 1 : -1); }
-  });
+    const dx = e.clientX - sx, dy = e.clientY - sy; sx = sy = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { swipedAt = performance.now(); step(dx < 0 ? 1 : -1); }
+  };
+  viewer.addEventListener("pointerup", endSwipe);
+  viewer.addEventListener("pointercancel", endSwipe);
+  vImg.draggable = false;
 })();
