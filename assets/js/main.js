@@ -377,6 +377,7 @@
   products.forEach((p, i) => {
     const el = document.createElement("article");
     el.className = "product" + (i % 2 ? " dark" : "");
+    el.id = `p-${i + 1}`;
     const n = p.photos ? p.photos.length : 0;
     const photo = n
       ? `<button class="photo" type="button" data-open aria-label="Открыть «${plainName(p)}»: фото и состав">
@@ -393,6 +394,21 @@
       });
     }
     list.append(el);
+  });
+
+  /* ---------- Menu: the logo opens catalogue, information and contacts ---------- */
+  const menu = document.getElementById("menu");
+  const menuBtn = document.querySelector(".brand");
+  menu.querySelector(".menu-catalog").innerHTML = products.map((p, i) => `<li><a href="#p-${i + 1}">${p.name}</a></li>`).join("");
+  menuBtn.addEventListener("click", () => { menu.showModal(); menuBtn.setAttribute("aria-expanded", "true"); });
+  menu.addEventListener("close", () => menuBtn.setAttribute("aria-expanded", "false"));
+  menu.querySelector(".menu-close").addEventListener("click", () => menu.close());
+  menu.addEventListener("click", (e) => {
+    if (e.target === menu) return menu.close();
+    const a = e.target.closest("a"); if (!a) return;
+    menu.close();
+    const card = a.hash && a.hash.startsWith("#p-") && document.querySelector(a.hash);
+    if (card) { card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash"); }
   });
 
   /* ---------- Product window: all photos, uncropped, plus the full description ---------- */

@@ -13,15 +13,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/hero/d/000.webp" media="(min-aspect-ratio: 1/1)">
   <link rel="preload" as="image" href="assets/hero/m/000.webp" media="(max-aspect-ratio: 1/1)">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261230">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261231">
 </head>
 <body>
   <a class="skip" href="#collections">Перейти к коллекциям</a>
 
   <header class="site-header" id="top">
-    <a class="brand" href="#top" aria-label="Шоколадные объятия, наверх">
+    <button class="brand" type="button" aria-label="Меню: каталог, информация, контакты" aria-controls="menu" aria-expanded="false">
+      <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="logo-mark" aria-hidden="true"></span>
-    </a>
+    </button>
     <nav class="nav" aria-label="Разделы">
       <a href="#collections">Коллекции</a>
       <a href="#about">О себе</a>
@@ -235,6 +236,33 @@
     <button class="doc-close" type="button" aria-label="Закрыть" autofocus>&times;</button>
   </dialog>
 
+  <dialog class="menu" id="menu" aria-label="Меню">
+    <div class="menu-head">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <button class="menu-close" type="button" aria-label="Закрыть меню">&times;</button>
+    </div>
+    <nav class="menu-body">
+      <h2>Каталог</h2>
+      <ul class="menu-catalog"></ul>
+      <h2>Информация</h2>
+      <ul>
+        <li><a href="#about">О себе</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#order">Как заказать</a></li>
+        <li><a href="#doc-terms" data-doc="doc-terms">Условия заказа, оплаты и&nbsp;доставки</a></li>
+        <li><a href="#doc-privacy" data-doc="doc-privacy">Политика конфиденциальности</a></li>
+      </ul>
+      <h2>Контакты</h2>
+      <ul>
+        <li><a href="https://t.me/dashuly_fet" rel="noopener">Написать Дарье в&nbsp;Telegram</a></li>
+        <li><a href="https://t.me/choko_dasha" rel="noopener">Telegram-группа</a></li>
+        <li><a href="https://instagram.com/dashuly_choco_hug" rel="noopener">Instagram</a></li>
+        <li><a href="https://vk.ru/chocko_hug" rel="noopener">ВКонтакте</a></li>
+      </ul>
+      <p class="menu-note">Самовывоз: Санкт-Петербург, Коломяжский пр., 11. Доставка по&nbsp;Петербургу, по&nbsp;России&nbsp;— СДЭК.</p>
+    </nav>
+  </dialog>
+
   <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
   <div class="viewer" id="viewer" hidden>
@@ -246,6 +274,6 @@
     <button class="viewer-btn viewer-next" type="button" aria-label="Следующий отзыв">&rsaquo;</button>
   </div>
 
-  <script src="assets/js/main.js?v=20261230"></script>
+  <script src="assets/js/main.js?v=20261231"></script>
 </body>
 </html>
